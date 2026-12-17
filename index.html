@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f4f6f2">
+    <title>Kredit nazorati</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="login-screen" id="loginScreen">
+        <form class="login-card" id="loginForm">
+            <span class="brand-mark">K</span>
+            <p class="eyebrow">XAVFSIZ KIRISH</p>
+            <h1>Kredit nazorati</h1>
+            <label class="field">Login
+                <input id="loginUsername" name="username" autocomplete="username" required placeholder="Masalan, admin">
+            </label>
+            <label class="field">Parol
+                <input id="loginPassword" name="password" type="password" autocomplete="current-password" minlength="4" required placeholder="Kamida 4 belgi">
+            </label>
+            <p class="login-error" id="loginError" role="alert"></p>
+            <button class="primary-button" type="submit">Tizimga kirish</button>
+            <div class="login-links">
+                <button type="button" class="text-button" id="openRegister">Ro'yxatdan o'tish</button>
+                <button type="button" class="text-button" id="openPasswordReset">Parolni unutdingizmi?</button>
+            </div>
+            <small class="login-note">Demo admin: <strong>admin</strong> / <strong>admin123</strong></small>
+        </form>
+    </div>
+
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a class="brand" href="#home" aria-label="Kredit nazorati bosh sahifa">
+                <span class="brand-mark">K</span>
+                <span><strong>hisob</strong><small>KREDIT NAZORATI</small></span>
+            </a>
+            <p class="nav-caption">ASOSIY</p>
+            <nav class="main-nav" aria-label="Asosiy menyu">
+                <button class="nav-item active" data-filter="all"><span class="nav-icon">▦</span>Barcha kreditlar<span class="nav-count" id="allCount">0</span></button>
+                <button class="nav-item" data-filter="active"><span class="nav-icon">◷</span>Faol kreditlar<span class="nav-count" id="activeCount">0</span></button>
+                <button class="nav-item" data-filter="completed"><span class="nav-icon">✓</span>Yakunlangan<span class="nav-count" id="completedCount">0</span></button>
+            </nav>
+            <div class="sidebar-bottom">
+                <span class="status-dot"></span>
+                <span><strong>Ma'lumotlar saqlanadi</strong><small>Ushbu qurilmada</small></span>
+            </div>
+            <button class="profile-trigger" id="profileTrigger" type="button">
+                <span class="avatar" id="profileAvatar">A</span>
+                <span><strong id="profileName">Profil</strong><small id="profileRole">Foydalanuvchi</small></span>
+                <span aria-hidden="true">›</span>
+            </button>
+        </aside>
+
+        <main class="main-content" id="home" data-view="home">
+            <header class="topbar">
+                <nav class="breadcrumb" aria-label="Sahifa yo'li">
+                    <a href="#home">Bosh sahifa</a><span>/</span><a href="#credits" aria-current="location"><strong>Kreditlar</strong></a>
+                </nav>
+                <div class="today-label" id="todayLabel"></div>
+            </header>
+
+            <section class="page-heading">
+                <div>
+                    <p class="eyebrow">MOLIYAVIY HISOB</p>
+                    <h1>Kreditlar</h1>
+                    <p class="heading-note">Kreditlar va to'lovlarni bir joyda boshqaring.</p>
+                </div>
+                <button class="primary-button" id="addCreditButton"><span aria-hidden="true">+</span> Kredit qo'shish</button>
+            </section>
+
+            <section class="summary-grid" aria-label="Umumiy ko'rsatkichlar">
+                <article class="summary-card">
+                    <div class="summary-top"><span>Jami ajratilgan kredit</span><span class="summary-icon mint">↗</span></div>
+                    <strong class="summary-value" id="totalAmount">0 so'm</strong>
+                    <span class="summary-foot">Barcha kreditlar bo'yicha</span>
+                </article>
+                <article class="summary-card">
+                    <div class="summary-top"><span>Qaytarilishi kerak</span><span class="summary-icon peach">◷</span></div>
+                    <strong class="summary-value" id="remainingAmount">0 so'm</strong>
+                    <span class="summary-foot">Qoldiq qarzdorlik</span>
+                </article>
+                <article class="summary-card summary-accent">
+                    <div class="summary-top"><span>Faol kreditlar</span><span class="summary-icon leaf">▤</span></div>
+                    <strong class="summary-value" id="activeTotal">0</strong>
+                    <span class="summary-foot">Ayni vaqtda to'lanmoqda</span>
+                </article>
+            </section>
+
+            <section class="payment-reminders" id="paymentReminders" hidden aria-live="polite"></section>
+
+            <section class="ai-section" aria-label="AI savol bo'limi">
+                <div class="ai-header">
+                    <div>
+                        <p class="eyebrow">AI YORDAMCHI</p>
+                        <h2>AI savol</h2>
+                    </div>
+                </div>
+                <div class="ai-panel ai-panel-stack">
+                    <label class="ai-question-field">
+                        <span>Savol yozing</span>
+                        <textarea id="aiQuestionInput" rows="3" placeholder="Masalan: Bu mijoz 6 oyga to'lay oladimi?"></textarea>
+                    </label>
+                    <button class="primary-button" id="aiAnalyzeButton" type="button">Javob ol</button>
+                    <div id="aiInsight" class="ai-answer neutral">Savolni yozing, men sizga asoslangan javob beraman.</div>
+                </div>
+            </section>
+
+            <section class="table-section" id="credits">
+                <div class="table-heading">
+                    <div><h2>Kreditlar ro'yxati</h2><p>Mijozlar va to'lovlar holati</p></div>
+                    <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Mijozni qidirish..." aria-label="Mijozni qidirish"></label>
+                </div>
+                <div class="table-toolbar">
+                    <span id="resultsLabel">Barcha kreditlar <strong>0</strong></span>
+                    <label class="filter-control">Holati
+                        <select id="statusFilter" aria-label="Holat bo'yicha filtrlash">
+                            <option value="all">Barchasi</option>
+                            <option value="active">Faol</option>
+                            <option value="completed">Yakunlangan</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="table-scroll">
+                    <table>
+                        <thead><tr><th>MIJOZ</th><th>KREDIT MIQDORI</th><th>FOIZ</th><th>MUDDAT</th><th>QOLDIQ</th><th>HOLATI</th><th></th></tr></thead>
+                        <tbody id="creditRows"></tbody>
+                    </table>
+                    <div class="empty-state" id="emptyState">
+                        <span class="empty-icon">＋</span>
+                        <strong>Hozircha kreditlar yo'q</strong>
+                        <p>Birinchi kreditni qo'shib, hisobni boshlang.</p>
+                        <button class="text-button" id="emptyAddButton">+ Kredit qo'shish</button>
+                    </div>
+                </div>
+            </section>
+            <footer class="page-footer">Kredit nazorati <span>·</span> Shaxsiy hisob kitobi</footer>
+        </main>
+    </div>
+
+    <dialog id="creditDialog" class="credit-dialog">
+        <form id="creditForm" method="dialog">
+            <div class="dialog-heading">
+                <div><p class="eyebrow" id="dialogEyebrow">YANGI YOZUV</p><h2 id="dialogTitle">Kredit qo'shish</h2></div>
+                <button type="button" class="close-button" id="closeDialog" aria-label="Yopish">×</button>
+            </div>
+            <div id="creditFields" class="form-grid">
+                <div class="field full-field info-section">
+                    <div class="info-header"><span>KREDIT OLUVCHI</span></div>
+                    <label>Mijozning ism-familiyasi<input name="borrower" required maxlength="80" placeholder="Masalan, Ali Valiyev"></label>
+                    <label>Oylik maoshi (so'm)<input name="monthlyIncome" type="number" min="0" step="100000" required placeholder="4 500 000"></label>
+                    <label>Oylik xarajatlar (so'm)<input name="monthlyExpenses" type="number" min="0" step="100000" required placeholder="2 000 000"></label>
+                    <label>Ish joyi / lavozimi<input name="employment" maxlength="120" placeholder='Masalan, "Buxoro zavodi" muhandisi'></label>
+                </div>
+                <label class="field">Kredit miqdori<input name="amount" type="number" min="1" step="1" required placeholder="5 000 000"></label>
+                <label class="field">Yillik foiz (%)<input name="rate" type="number" min="0" max="100" step="0.1" required placeholder="24"></label>
+                <label class="field">Muddat (oy)<input name="term" type="number" min="1" max="600" step="1" required placeholder="12"></label>
+                <label class="field">Berilgan sana<input id="creditDateInput" name="date" type="date" required></label>
+                <div class="field full-field calendar-panel">
+                    <div class="calendar-header">
+                        <button type="button" class="calendar-nav" data-calendar-nav="prev" aria-label="Oldingi oy">‹</button>
+                        <div id="calendarMonthLabel" class="calendar-month-label">-</div>
+                        <button type="button" class="calendar-nav" data-calendar-nav="next" aria-label="Keyingi oy">›</button>
+                    </div>
+                    <div class="calendar-weekdays" aria-hidden="true">
+                        <span>Ya</span><span>Du</span><span>Se</span><span>Ch</span><span>Pa</span><span>Ju</span><span>Sh</span>
+                    </div>
+                    <div id="calendarGrid" class="calendar-grid" aria-live="polite"></div>
+                </div>
+                <div class="field full-field info-section">
+                    <div class="info-header"><span>KAFILLIK BERUVCHI</span></div>
+                    <label>Kafilning ism-familiyasi<input name="guarantorName" maxlength="80" placeholder="Masalan, Karimov Jamshid"></label>
+                    <label>Kafilning oylik maoshi (so'm)<input name="guarantorIncome" type="number" min="0" step="100000" placeholder="5 000 000"></label>
+                    <label>Kafilning telefon raqami<input name="guarantorPhone" maxlength="20" placeholder="+998 90 123 45 67"></label>
+                </div>
+                <div class="field full-field ai-preview-panel">
+                    <div class="info-header"><span>AI SAVOL</span></div>
+                    <label class="ai-question-field">
+                        <span>Savol yozing</span>
+                        <textarea id="dialogAiQuestion" rows="3" placeholder="Masalan: Bu mijoz 12 oyga to'lay oladimi?"></textarea>
+                    </label>
+                    <button type="button" class="secondary-button" id="dialogAiAskButton">Javob olish</button>
+                    <p id="loanPrediction" class="ai-answer neutral">Bu yerga javob chiqadi.</p>
+                </div>
+            </div>
+            <div id="paymentFields" class="form-grid" hidden>
+                <p class="payment-note full-field" id="paymentBorrower"></p>
+                <label class="field full-field">To'lov miqdori (so'm)<input name="payment" type="number" min="1" step="1" placeholder="500 000"></label>
+            </div>
+            <p class="form-error" id="formError" role="alert"></p>
+            <div class="dialog-actions"><button type="button" class="secondary-button" id="cancelDialog">Bekor qilish</button><button type="submit" class="primary-button" id="submitDialog">Saqlash</button></div>
+        </form>
+    </dialog>
+
+    <dialog id="profileDialog" class="credit-dialog profile-dialog">
+        <form id="profileForm">
+            <div class="dialog-heading">
+                <div><p class="eyebrow">SHAXSIY AKKAUNT</p><h2>Profil</h2></div>
+                <button type="button" class="close-button" id="closeProfile" aria-label="Yopish">×</button>
+            </div>
+            <div class="form-grid">
+                <label class="field full-field">Ism-familiya
+                    <input id="profileFullName" name="fullName" maxlength="80" required>
+                </label>
+                <label class="field full-field">Login
+                    <input id="profileUsername" name="username" maxlength="40" disabled>
+                </label>
+                <label class="field full-field">Rol
+                    <input id="profileRoleInput" name="role" disabled>
+                </label>
+            </div>
+            <div class="dialog-actions">
+                <button type="button" class="secondary-button" id="logoutButton">Chiqish</button>
+                <button type="submit" class="primary-button">Profilni saqlash</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="registerDialog" class="credit-dialog auth-dialog">
+        <form id="registerForm">
+            <div class="dialog-heading">
+                <div><p class="eyebrow">YANGI AKKAUNT</p><h2>Ro'yxatdan o'tish</h2></div>
+                <button type="button" class="close-button" id="closeRegister" aria-label="Yopish">×</button>
+            </div>
+            <div class="form-grid">
+                <label class="field full-field">Ism-familiya
+                    <input name="fullName" maxlength="80" required autocomplete="name">
+                </label>
+                <label class="field full-field">Login
+                    <input name="username" maxlength="40" required autocomplete="username">
+                </label>
+                <label class="field full-field">Parol
+                    <input name="password" type="password" minlength="6" required autocomplete="new-password">
+                </label>
+                <label class="field full-field">Parolni takrorlang
+                    <input name="confirmPassword" type="password" minlength="6" required autocomplete="new-password">
+                </label>
+                <label class="field full-field">Parol tiklash savoli
+                    <input name="securityAnswer" maxlength="120" required placeholder="Masalan: birinchi maktabingiz">
+                </label>
+            </div>
+            <p class="form-error" id="registerError" role="alert"></p>
+            <div class="dialog-actions">
+                <button type="button" class="secondary-button" id="cancelRegister">Bekor qilish</button>
+                <button type="submit" class="primary-button">Ro'yxatdan o'tish</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="resetDialog" class="credit-dialog auth-dialog">
+        <form id="resetForm">
+            <div class="dialog-heading">
+                <div><p class="eyebrow">AKKAUNTNI TIKLASH</p><h2>Parolni tiklash</h2></div>
+                <button type="button" class="close-button" id="closeReset" aria-label="Yopish">×</button>
+            </div>
+            <div class="form-grid">
+                <label class="field full-field">Login
+                    <input name="username" maxlength="40" required autocomplete="username">
+                </label>
+                <label class="field full-field">Parol tiklash javobi
+                    <input name="securityAnswer" maxlength="120" required>
+                </label>
+                <label class="field full-field">Yangi parol
+                    <input name="password" type="password" minlength="6" required autocomplete="new-password">
+                </label>
+                <label class="field full-field">Yangi parolni takrorlang
+                    <input name="confirmPassword" type="password" minlength="6" required autocomplete="new-password">
+                </label>
+            </div>
+            <p class="form-error" id="resetError" role="alert"></p>
+            <div class="dialog-actions">
+                <button type="button" class="secondary-button" id="cancelReset">Bekor qilish</button>
+                <button type="submit" class="primary-button">Parolni tiklash</button>
+            </div>
+        </form>
+    </dialog>
+
+    <script type="module" src="./src/app.mjs"></script>
+</body>
+</html>
